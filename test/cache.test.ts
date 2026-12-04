@@ -350,7 +350,7 @@ describe("github cache policy", () => {
     ['public, MAX-AGE="20"', 20],
     ['extension="a, max-age=1, b", max-age="20"', 20],
     ['extension="a, max-age=1, b"', undefined],
-    ['extension="a\\\"b, max-age=1, c", max-age="7"', 7],
+    ['extension="a\\"b, max-age=1, c", max-age="7"', 7],
     ['max-age="20', undefined],
     ['max-age="20"oops', undefined],
     ['max-age="2,0"', undefined],
