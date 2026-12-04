@@ -36,6 +36,10 @@
 
 - Ignore duplicate Link relation parameters during CLI pagination, preserving the first relation and separate next-page links.
 
+### Maintenance
+
+- Refresh the development toolchain and workflow pins while retaining the existing Worker test pool.
+
 ## 0.10.0 - 2026-11-26
 
 **Highlights:** Improve CLI response fidelity and upstream error handling, reduce redundant cache and API work, and strengthen release validation across supported platforms.

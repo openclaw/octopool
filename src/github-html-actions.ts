@@ -986,19 +986,17 @@ function collectJobSummaries(
     return false;
   }
   if ("id" in value || "href" in value) {
-    if (
-      !(
-        typeof value.id === "number" &&
-        Number.isSafeInteger(value.id) &&
-        value.id > 0 &&
-        !out.has(value.id) &&
-        typeof value.displayName === "string" &&
-        typeof value.status === "string" &&
-        (typeof value.conclusion === "string" || value.conclusion === null) &&
-        typeof value.href === "string" &&
-        value.href === `${expectedPath}${value.id}`
-      )
-    )
+    if (!(
+      typeof value.id === "number" &&
+      Number.isSafeInteger(value.id) &&
+      value.id > 0 &&
+      !out.has(value.id) &&
+      typeof value.displayName === "string" &&
+      typeof value.status === "string" &&
+      (typeof value.conclusion === "string" || value.conclusion === null) &&
+      typeof value.href === "string" &&
+      value.href === `${expectedPath}${value.id}`
+    ))
       return false;
     out.set(value.id, {
       id: value.id,
