@@ -192,6 +192,7 @@ function routeCachePolicy(kind: RouteKind): RouteCachePolicy & { swr?: true } {
     case "commit_check_suites":
     case "check_suite_view":
     case "check_suite_check_runs":
+    case "check_run_view":
     case "commit_status":
     case "commit_statuses":
       return { fresh: { kind: "mutable_ci" }, staleSeconds: 300, swr: true };
@@ -216,6 +217,8 @@ function routeCachePolicy(kind: RouteKind): RouteCachePolicy & { swr?: true } {
     case "check_run_annotations":
     case "rate_limit":
       return { fresh: staticCache(60), staleSeconds: 1_800 };
+    case "run_concurrency_groups":
+      return { fresh: staticCache(60), staleSeconds: 300 };
     case "graphql_read":
       return { fresh: staticCache(60), staleSeconds: 0 };
     case "branch_protection":
@@ -331,6 +334,7 @@ function settledCITTLSeconds(route: RouteInfo, response?: GitHubRelayResponse): 
       checks = true;
       break;
     case "check_suite_view":
+    case "check_run_view":
       items = [body];
       checks = true;
       break;
@@ -357,7 +361,7 @@ function settledCITTLSeconds(route: RouteInfo, response?: GitHubRelayResponse): 
       newest = Math.max(newest, parsed);
     }
   }
-  // New checks and reruns remain possible for the same SHA or suite after completion.
+  // Checks can be updated or rerun, and collections can gain items after completion.
   return ageScaledTimestampTTLSeconds(new Date(newest).toISOString(), 60, 300);
 }
 

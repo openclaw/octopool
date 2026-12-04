@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixes
+
+- Relay single check-run and workflow-run concurrency-group reads through the shared public-repository cache and identity pool instead of falling back to personal tokens.
+
 - Preserve the null body of empty Actions job logs when serving them from cache.
 
 - Sort labels case-insensitively in human issue and pull request views, matching native gh while preserving label order in JSON and issue lists.

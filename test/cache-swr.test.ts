@@ -83,6 +83,7 @@ const swrKinds = new Set<RouteKind>([
   "commit_check_suites_ref",
   "check_suite_view",
   "check_suite_check_runs",
+  "check_run_view",
   "commit_status",
   "commit_status_ref",
   "commit_statuses",

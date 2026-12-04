@@ -225,8 +225,10 @@ following read-only shapes are enabled. A safe CLI-shaped request outside this s
 - `run_view`
 - `run_jobs`
 - `run_artifacts`
+- `run_concurrency_groups`
 - `job_view`
 - `job_logs`
+- `check_run_view`
 - `check_run_annotations`
 - `issue_view`
 - `issue_list`
@@ -327,6 +329,19 @@ array-of-pages shape. Totals must remain consistent across pages, including page
 followed through GitHub Link headers; incomplete or changing responses fall back
 before printing partial output. Explicit `--hostname github.com` retains the existing
 live-read default unless `Cache-Control` or `--cache` specifies a cache policy.
+
+### Single check runs and run concurrency groups
+
+`GET /repos/{owner}/{repo}/check-runs/{id}` and
+`GET /repos/{owner}/{repo}/actions/runs/{id}/concurrency_groups` accept numeric IDs
+and no query parameters. Both support `gh api`, prefer exact anonymous REST reads,
+and fall back to pooled identities under the normal public-repository guard.
+
+Single check runs stay fresh for 60 seconds while active. Completed checks use
+10% of the newest completion/update age, bounded to 60–300 seconds, because apps
+can update or re-request them. Concurrency groups always stay fresh for 60 seconds
+because queue membership can change even after a run completes. Both retain the
+ordinary five-minute outage stale window; neither uses terminal CI retention.
 
 ### Fixed public GraphQL landing reads
 
