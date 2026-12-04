@@ -342,7 +342,9 @@ GET /repos/{owner}/{repo}/actions/runs/{id}/attempts/{attempt}
 GET /repos/{owner}/{repo}/actions/runs/{id}/jobs
 GET /repos/{owner}/{repo}/actions/runs/{id}/attempts/{attempt}/jobs
 GET /repos/{owner}/{repo}/actions/runs/{id}/artifacts
+GET /repos/{owner}/{repo}/actions/runs/{id}/concurrency_groups
 GET /repos/{owner}/{repo}/actions/jobs/{id}
+GET /repos/{owner}/{repo}/check-runs/{id}
 GET /repos/{owner}/{repo}/check-runs/{id}/annotations
 GET /repos/{owner}/{repo}/issues/{number}
 GET /repos/{owner}/{repo}/issues

@@ -439,9 +439,10 @@ Per route kind and response state (`cacheTTLSeconds`):
   base job lists (including `filter=latest`) → 60s even when terminal, because reruns reuse the run ID;
   completed attempt-qualified run views, job lists with a proven completed attempt and every
   returned job completed, and completed single jobs get 6h (21,600s) fresh plus up to 24h bounded stale fallback
-- checks, check suites, and commit statuses → 60s fresh while active; settled collections →
+- checks, check suites, and commit statuses → 60s fresh while active; settled single checks/suites and collections →
   10% of age since the newest item `completed_at`/`updated_at`, clamped to 60s..5m;
   ref-named commit routes retain their 120s cap, and all retain up to 5m bounded stale fallback
+- run concurrency groups → always 60s fresh with up to 5m bounded outage stale fallback, because queue membership remains mutable
 - run/workflow lists → 60s while active, 2m when every returned run is completed; lists
   remain mutable because new runs can appear
 - PR files with a validated state discriminator → 5m; PR commits, reviews,
@@ -496,7 +497,7 @@ A supported cache-accepting read **without an explicit `cache-control: max-age`*
 an entry expired by less than 60 seconds and schedule a refresh with `ctx.waitUntil`.
 This applies only to `run_view`, `run_jobs`, `run_list`, `workflow_run_list`,
 `commit_check_runs`, `commit_check_suites`, `commit_status`, `commit_statuses` (including
-each `_ref` variant), `job_view`, `pr_files`, `issue_comments`, `issue_comment_list`,
+each `_ref` variant), `check_run_view`, `job_view`, `pr_files`, `issue_comments`, `issue_comment_list`,
 `pr_view`, and `contents`. It includes matching canonical and exact filtered
 run-list entries. Fresh entries are preferred. The retained D1 entry must pass the same
 publication-epoch, representation, active-identity, public-repository proof, and response

@@ -46,6 +46,7 @@ func volatileRouteKind(kind string) bool {
 		"workflow_run_list", "commit_check_runs", "commit_check_runs_ref",
 		"commit_check_suites", "commit_check_suites_ref", "commit_status", "commit_status_ref",
 		"commit_statuses", "commit_statuses_ref", "ref_statuses", "run_jobs", "job_view",
+		"check_run_view", "run_concurrency_groups",
 		"commit_view", "commit_view_ref", "git_ref", "git_matching_refs":
 		return true
 	default:

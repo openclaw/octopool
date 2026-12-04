@@ -94,8 +94,10 @@ var relayQueryPathPatterns = []*regexp.Regexp{
 	regexp.MustCompile(`^/repos/(?:[A-Za-z0-9_.-]+)/(?:[A-Za-z0-9_.-]+)/actions/runs/(?:[0-9]+)/jobs$`),
 	regexp.MustCompile(`^/repos/(?:[A-Za-z0-9_.-]+)/(?:[A-Za-z0-9_.-]+)/actions/runs/(?:[0-9]+)/attempts/(?:[0-9]+)/jobs$`),
 	regexp.MustCompile(`^/repos/(?:[A-Za-z0-9_.-]+)/(?:[A-Za-z0-9_.-]+)/actions/runs/(?:[0-9]+)/artifacts$`),
+	regexp.MustCompile(`^/repos/(?:[A-Za-z0-9_.-]+)/(?:[A-Za-z0-9_.-]+)/actions/runs/(?:[0-9]+)/concurrency_groups$`),
 	regexp.MustCompile(`^/repos/(?:[A-Za-z0-9_.-]+)/(?:[A-Za-z0-9_.-]+)/actions/jobs/(?:[0-9]+)$`),
 	regexp.MustCompile(`^/repos/(?:[A-Za-z0-9_.-]+)/(?:[A-Za-z0-9_.-]+)/actions/jobs/(?:[0-9]+)/logs$`),
+	regexp.MustCompile(`^/repos/(?:[A-Za-z0-9_.-]+)/(?:[A-Za-z0-9_.-]+)/check-runs/(?:[0-9]+)$`),
 	regexp.MustCompile(`^/repos/(?:[A-Za-z0-9_.-]+)/(?:[A-Za-z0-9_.-]+)/check-runs/(?:[0-9]+)/annotations$`),
 	regexp.MustCompile(`^/repos/(?:[A-Za-z0-9_.-]+)/(?:[A-Za-z0-9_.-]+)/issues/(?:[0-9]+)$`),
 	regexp.MustCompile(`^/repos/(?:[A-Za-z0-9_.-]+)/(?:[A-Za-z0-9_.-]+)/issues$`),
@@ -175,11 +177,11 @@ var relayQueryRules = []struct {
 }{
 	{relayQueryPathPatterns[51], map[string]bool{}},
 	{relayQueryPathPatterns[52], map[string]bool{"check_name": true, "status": true, "filter": true, "per_page": true, "page": true}},
+	{relayQueryPathPatterns[62], map[string]bool{}},
+	{relayQueryPathPatterns[65], map[string]bool{}},
 }
 
 var nativeReadPathPatterns = []*regexp.Regexp{
-	relayQueryPathPatterns[85],
-	relayQueryPathPatterns[86],
 	relayQueryPathPatterns[87],
 	relayQueryPathPatterns[88],
 	relayQueryPathPatterns[89],
@@ -191,6 +193,8 @@ var nativeReadPathPatterns = []*regexp.Regexp{
 	relayQueryPathPatterns[95],
 	relayQueryPathPatterns[96],
 	relayQueryPathPatterns[97],
+	relayQueryPathPatterns[98],
+	relayQueryPathPatterns[99],
 }
 
 // Only these manifest-owned native reads allow an encoded slash inside a branch parameter.

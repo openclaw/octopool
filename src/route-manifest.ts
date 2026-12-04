@@ -247,11 +247,22 @@ export const ROUTES = [
   route("/repos/{owner}/{repo}/actions/runs/{id}/jobs", "run_jobs"),
   route("/repos/{owner}/{repo}/actions/runs/{id}/attempts/{attempt}/jobs", "run_jobs"),
   route("/repos/{owner}/{repo}/actions/runs/{id}/artifacts", "run_artifacts"),
+  route(
+    "/repos/{owner}/{repo}/actions/runs/{id}/concurrency_groups",
+    "run_concurrency_groups",
+    "core",
+    {
+      queryKeys: [],
+    },
+  ),
   route("/repos/{owner}/{repo}/actions/jobs/{id}", "job_view"),
   route("/repos/{owner}/{repo}/actions/jobs/{id}/logs", "job_logs", "core", {
     largePayload: true,
     logs: true,
     publicApi: false,
+  }),
+  route("/repos/{owner}/{repo}/check-runs/{id}", "check_run_view", "core", {
+    queryKeys: [],
   }),
   route("/repos/{owner}/{repo}/check-runs/{id}/annotations", "check_run_annotations"),
   route("/repos/{owner}/{repo}/issues/{number}", "issue_view"),
