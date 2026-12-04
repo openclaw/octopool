@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.10.1 - 2026-12-04
+
+**Highlights:** Relay single check runs and workflow-run concurrency groups through the pool instead of personal tokens, restore token-free issue, workflow, and run-list pages for GitHub's current markup, and match native gh output in more views. Release binaries now build with the patched Go 1.27.4 toolchain.
 
 ### Fixes
 
@@ -42,7 +44,11 @@
 
 ### Maintenance
 
-- Refresh the development toolchain and workflow pins while retaining the existing Worker test pool.
+- Refresh the development toolchain and workflow pins while retaining the existing Worker test pool; build release binaries with Go 1.27.4, which includes the November cgo/linker security fixes.
+
+### Upgrade notes
+
+- Run `brew upgrade octopool`; no re-login or cache purge is required. The matching Worker (single check-run and concurrency-group routes, immutable live reads, and the public-proof overlap) is already deployed.
 
 ## 0.10.0 - 2026-11-26
 
