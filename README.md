@@ -236,6 +236,9 @@ All docs are on [docs.octopool.dev](https://docs.octopool.dev):
 
 ## Development
 
+**MUST:** Keep **Allow edits from maintainers** enabled for pull requests so
+maintainers can help update the branch when needed.
+
 The Worker is TypeScript on Cloudflare Workers; the CLI is Go.
 
 ```sh
