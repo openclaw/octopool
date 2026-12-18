@@ -15,6 +15,10 @@ when asked to scan or refresh project setup.
 - **Write a custom matcher** (only after a real true-positive shows you
   a pattern worth keeping): read
   `node_modules/deepsec/dist/docs/writing-matchers.md`.
+- **Edit hand-written workspace code**: omit explanatory comments by default.
+  Express intent in names and code. Test important invariants. Preserve
+  documentation, licenses, legal notices and tool directives. Remove trailing
+  spaces and blank lines left by deleted comments.
 
 ## Reference
 
