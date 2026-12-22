@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Maintenance
+
+- Build future CLI releases with Go 1.27.5 and run Worker CI on Node.js 24.24.0 to pick up upstream security fixes.
+
 ## 0.10.1 - 2026-12-04
 
 **Highlights:** Relay single check runs and workflow-run concurrency groups through the pool instead of personal tokens, restore token-free issue, workflow, and run-list pages for GitHub's current markup, and match native gh output in more views. Release binaries now build with the patched Go 1.27.4 toolchain.
