@@ -5,6 +5,7 @@
 ### Maintenance
 
 - Build future CLI releases with Go 1.27.5 and run Worker CI on Node.js 24.24.0 to pick up upstream security fixes.
+- Use CodeQL Action 4.39.7 for the upstream fix to token redaction in debug artifacts.
 
 ## 0.10.1 - 2026-12-04
 
