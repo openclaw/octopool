@@ -4,8 +4,8 @@ go 1.26.0
 
 toolchain go1.27.5
 
-require github.com/yuin/goldmark v1.8.7
+require github.com/yuin/goldmark v1.8.8
 
-require golang.org/x/sys v0.50.0
+require golang.org/x/sys v0.51.0
 
 require go.yaml.in/yaml/v3 v3.0.6
