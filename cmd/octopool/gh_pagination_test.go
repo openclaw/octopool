@@ -99,6 +99,9 @@ func TestWriteGHAPIPagesPreservesRawBodies(t *testing.T) {
 		{"binary", "base64", "application/octet-stream", []string{`"AAEC"`, `"//4="`}, string([]byte{0, 1, 2, 255, 254})},
 		{"empty", "text", "text/plain", []string{`null`, `""`}, ""},
 		{"json array formatting", "json", "application/json", []string{`[1]`, `[2]`}, "[1,2]\n"},
+		{"empty arrays", "json", "application/json", []string{`[]`, ` [ ] `}, "[]\n"},
+		{"empty between arrays", "json", "application/json", []string{` [ 1, 2 ] `, `[]`, `[ "雪" ]`}, "[1, 2,\"雪\"]\n"},
+		{"object after array", "json", "application/json", []string{` [1] `, `{"n":2}`}, " [1] {\"n\":2}\n"},
 		{"text encoded json", "text", "application/vnd.github+json; charset=utf-8", []string{`"[1]"`, `"[2]"`}, "[1,2]\n"},
 		{"uppercase json", "text", "APPLICATION/JSON", []string{`"[1]"`, `"[2]"`}, "[1,2]\n"},
 		{"mixed case vendor json", "text", "Application/Vnd.GitHub+Json; charset=utf-8", []string{`"[1]"`, `"[2]"`}, "[1,2]\n"},
@@ -120,6 +123,57 @@ func TestWriteGHAPIPagesPreservesRawBodies(t *testing.T) {
 			}
 			if out.String() != test.want {
 				t.Fatalf("output = %q, want %q", out.String(), test.want)
+			}
+		})
+	}
+}
+
+func TestSlurpPreservesPageBytes(t *testing.T) {
+	pages := []relayEnvelope{
+		{BodyEncoding: "json", Body: json.RawMessage(` [ 1, 2 ] `)},
+		{BodyEncoding: "json", Body: json.RawMessage(`[]`)},
+		{BodyEncoding: "json", Body: json.RawMessage(`{"id":9007199254740993}`)},
+	}
+	var out bytes.Buffer
+	request := ghAPIRequest{slurp: true}
+	if err := writeGHAPIPages(t.Context(), &out, pages, request); err != nil {
+		t.Fatal(err)
+	}
+	if want := "[ [ 1, 2 ] ,[],{\"id\":9007199254740993}]\n"; out.String() != want {
+		t.Fatalf("got %q, want %q", out.String(), want)
+	}
+	out.Reset()
+	pages[2].Body = json.RawMessage(`{`)
+	if err := writeGHAPIPages(t.Context(), &out, pages, request); err == nil || out.Len() != 0 {
+		t.Fatalf("invalid last page: %d bytes, %v", out.Len(), err)
+	}
+}
+
+func BenchmarkWriteGHAPIPages(b *testing.B) {
+	item := `{"text":"` + strings.Repeat("x", 64<<10) + `"}`
+	for _, tc := range []struct {
+		name  string
+		body  string
+		count int
+		slurp bool
+	}{
+		{"single", "[1]", 1, false},
+		{"merge", "[" + item + "]", maxRelayPages, false},
+		{"slurp", "[" + item + "]", maxRelayPages, true},
+		{"objects", item, maxRelayPages, false},
+	} {
+		b.Run(tc.name, func(b *testing.B) {
+			pages := make([]relayEnvelope, tc.count)
+			for i := range pages {
+				pages[i] = relayEnvelope{Status: 200, BodyEncoding: "json", Body: json.RawMessage(tc.body)}
+			}
+			request := ghAPIRequest{slurp: tc.slurp}
+			b.ReportAllocs()
+			b.SetBytes(int64(tc.count * len(tc.body)))
+			for b.Loop() {
+				if err := writeGHAPIPages(b.Context(), io.Discard, pages, request); err != nil {
+					b.Fatal(err)
+				}
 			}
 		})
 	}

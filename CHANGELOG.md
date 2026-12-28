@@ -4,6 +4,7 @@
 
 ### Maintenance
 
+- Reduce temporary memory use when combining pages from `gh api --paginate`, including `--slurp`.
 - Run the required CI gate on GitHub merge queue candidates.
 - Wait seven days before Dependabot proposes routine Go module and GitHub Actions updates.
 - Build future CLI releases with Go 1.27.5 and run Worker CI on Node.js 24.24.0 to pick up upstream security fixes.
