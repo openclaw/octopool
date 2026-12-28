@@ -312,6 +312,26 @@ acquisition. A fresh MISS returning an older list is not evidence of expired Oct
 cache reuse; changing to `--include` is not a guaranteed fresh-list workaround. Cache HITs
 can follow successful revalidation and do not measure avoided GitHub requests.
 
+### Wait for pull request events
+
+`octopool gh event` delegates to native GitHub CLI with the caller's GitHub
+identity. Use native `gh` 2.105.0 or newer and an account with Event Streams
+preview access on GitHub.com.
+
+```sh
+octopool gh event listen \
+  --resource https://github.com/OWNER/REPO/pull/123 \
+  --event com.github.pull_request.state.changed.v1 \
+  --timeout 30m
+```
+
+When the listener reports that it's connected, read the current PR state.
+Reconcile the head and required checks with fresh reads after an event or a
+timeout. GitHub sends a separate event for each PR check suite. Check queue
+position and merge-group CI separately when following a queued PR.
+
+[GitHub Event Streams documentation](https://docs.github.com/en/integrations/how-tos/using-github-event-streams)
+
 ### Quota provenance and merge diagnostics
 
 Native dispatches also enter a [local delegation journal](#octopool-native-delegations-since-24h-top-20-json),
