@@ -401,6 +401,7 @@ func writeGHAPIPages(
 	case mergedArrayPages(bodies, &output):
 		// real gh coalesces paginated REST array pages into one JSON array.
 	default:
+		reservePageOutput(&output, bodies, 0)
 		for _, body := range bodies {
 			output.Write(body)
 		}
@@ -433,7 +434,21 @@ func mergedArrayPages(bodies [][]byte, output *bytes.Buffer) bool {
 	return true
 }
 
+// All pages have been collected. Reserve their final size before copying any
+// bytes so growing the buffer doesn't repeatedly copy the earlier pages.
+func reservePageOutput(output *bytes.Buffer, parts [][]byte, framing int) {
+	size := framing
+	for _, part := range parts {
+		if len(part) > math.MaxInt-size {
+			return
+		}
+		size += len(part)
+	}
+	output.Grow(size)
+}
+
 func writeRawJSONArray(output *bytes.Buffer, elements [][]byte) {
+	reservePageOutput(output, elements, 2+max(len(elements)-1, 0))
 	output.WriteByte('[')
 	for index, element := range elements {
 		if index > 0 {
